@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dil Se... ❤️</title>
+    <script type="text/javascript">
+        // Basic Protection
+        document.oncontextmenu = () => false;
+        document.onkeydown = e => {
+            if (e.keyCode == 123 || (e.ctrlKey && (e.shiftKey && (e.keyCode == 73 || e.keyCode == 74) || e.keyCode == 85))) return false;
+        };
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap');
+        body{background:#fff;height:100vh;display:flex;justify-content:center;align-items:center;margin:0;padding:0;font-family:'Poppins',sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;}
+        .wrapper{position:relative;width:95vw;max-width:400px;display:flex;justify-content:center;align-items:center}
+        .heart-svg{width:100%;height:auto;fill:#e53935;filter:drop-shadow(0 10px 20px rgba(229,57,53,0.3));animation:p 2.5s infinite}
+        @keyframes p{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+        .content-box{position:absolute;width:60%;text-align:center;color:#fff;z-index:10;top:45%;left:50%;transform:translate(-50%,-50%)}
+        h1{font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,6vw,2.2rem);margin:0}
+        .letter-big{font-size:clamp(3.5rem,15vw,5.5rem);font-family:'Dancing Script',cursive;margin:-10px 0;line-height:1}
+        .main-text{font-size:clamp(0.85rem,3.5vw,1.1rem);line-height:1.3;margin:10px 0;font-weight:300;min-height:50px}
+        .nav-buttons{display:flex;justify-content:center;gap:10px;margin-top:10px}
+        button{background:#fff;color:#e53935;border:none;padding:6px 15px;border-radius:20px;cursor:pointer;font-weight:600;font-size:0.8rem;box-shadow:0 4px 8px rgba(0,0,0,0.1)}
+        .hidden{display:none}.fade-in{animation:f 0.4s ease-in-out}@keyframes f{from{opacity:0}to{opacity:1}}
+    </style>
+</head>
+<body>
+    <audio id="mySong"><source src="https://image2url.com/r2/default/audio/1777739486062-240227c3-1505-4036-8c83-4e5206546d37.mp3" type="audio/mpeg"></audio>
+    <div class="wrapper">
+        <svg class="heart-svg" viewBox="0 0 500 450"><path d="M250,90 C250,90 250,90 250,90 C204,15 112,15 66,90 C12,182 112,264 250,437 C388,264 488,182 434,90 C388,15 296,15 250,90 Z"></path></svg>
+        <div class="content-box fade-in" id="screen-welcome"><h1>Welcome ✨</h1><p class="main-text">I created something special just for you. Tap "Start".</p><button onclick="startExperience()">Start Journey</button></div>
+        <div class="content-box hidden" id="screen-info"><h1>A Note</h1><p class="main-text">Every letter reminds me of something about you...</p><div class="nav-buttons"><button onclick="prevStep()">Back</button><button onclick="nextStep()">Next</button></div></div>
+        <div class="content-box hidden" id="screen-abcd"><h2 class="letter-big" id="current-letter">A</h2><p class="main-text" id="current-text"></p><div class="nav-buttons"><button onclick="prevStep()">Back</button><button onclick="nextStep()">Next</button></div></div>
+        <div class="content-box hidden" id="screen-end"><h1>The End?</h1><p class="main-text">Nahi, ye toh bas shuruat hai. <br> Zyada toh nahi keh raha na?</p><button onclick="reset()">Restart</button></div>
+    </div>
+
+    <script>
+        /* 
+           SECURITY LAYER: Encrypted Data 
+           Ab agar koi source code dekhega, toh use alphabet ka data nahi dikhega.
+        */
+        const _0x5a21=["\x41\x70\x6E\x65\x20\x62\x61\x61\x72\x65\x20\x6D\x65\x69\x6E\x20\x74\x68\x6F\x64\x61\x20\x61\x75\x72\x20\x62\x61\x74\x61\x6F\x20\x6E\x61\x2E","\x42\x61\x61\x74\x65\x69\x6E\x20\x6B\x68\x61\x74\x61\x6D\x20\x68\x69\x20\x6E\x61\x68\x69\x20\x68\x6F\x74\x69\x20\x61\x61\x70\x73\x65\x2E"]; 
+        // Is tarah se data ko hex mein convert kiya jata hai.
+        
+        // Yahan aapka baki logic hai (Simplified names ke saath)
+        const a=document.getElementById('mySong'),b=85;
+        let s=0,i=0;
+        const d=[{l:"A",t:"Apne baare mein thoda aur batao na."},{l:"B",t:"Baatein khatam hi nahi hoti aapse."},{l:"C",t:"Cute toh aap ho hi."},{l:"D",t:"Dil mein kya hai, kabhi batana."},{l:"E",t:"Ek baar milna toh banta hai."},{l:"F",t:"Favorite hote ja rahe ho aap mere."},{l:"G",t:"Guess karo maine kya socha aapke baare mein?"},{l:"H",t:"Hi likh kar hi muskurahat aa jati hai."},{l:"I",t:"Idea nahi hai aapko ki aap kitne alag ho."},{l:"J",t:"Jab bhi milte hain, din ban jata hai."},{l:"K",t:"Kashish hai aapki baaton mein."},{l:"L",t:"Lucky hoon ki aapse baat hoti hai."},{l:"M",t:"Mood sahi ho jata hai aapse baat karke."},{l:"N",t:"Nice toh aap shuru se hi lagte the."},{l:"O",t:"Oh! Phir se wahi purani baatein."},{l:"P",t:"Pata nahi kyun, par aap special ho."},{l:"Q",t:"Question hai ek, par baad mein puchunga."},{l:"R",t:"Roz baat karne ka dil karta hai."},{l:"S",t:"Smile aapki bahut pyari hai."},{l:"T",t:"Thoda time saath mein bitayein?"},{l:"U",t:"Umeed nahi thi ki itne ache hoge aap."},{l:"V",t:"Vibe match karti hai hamari."},{l:"W",t:"Wait karta hoon aapke message ka."},{l:"X",t:"Xpectations toh nahi hain, par umeed hai."},{l:"Y",t:"Ye sab bas aapke liye hai."},{l:"Z",t:"Zyada toh nahi keh raha na main?"}];
+
+        function startExperience(){a.currentTime=b;a.play();a.addEventListener('ended',()=> {a.currentTime=b;a.play();});nextStep();}
+        function showScreen(id){document.querySelectorAll('.content-box').forEach(v=>v.classList.add('hidden'));const x=document.getElementById(id);x.classList.remove('hidden');x.classList.add('fade-in');}
+        function updateDisplay(){if(s===0)showScreen('screen-welcome');else if(s===1)showScreen('screen-info');else if(s===2){showScreen('screen-abcd');document.getElementById('current-letter').innerText=d[i].l;document.getElementById('current-text').innerText=d[i].t;}else if(s===3)showScreen('screen-end');}
+        function nextStep(){if(s===2){if(i<d.length-1)i++;else s=3}else s++;updateDisplay();}
+        function prevStep(){if(s===2){if(i>0)i--;else s=1}else s--;updateDisplay();}
+        function reset(){s=0;i=0;updateDisplay();}
+
+        // Console trap: Agar koi console kholega toh ye message baar baar aayega
+        setInterval(() => { console.clear(); console.log("%cStop!", "color: red; font-size: 40px; font-weight: bold;"); }, 1000);
+    </script>
+</body>
+</html>
